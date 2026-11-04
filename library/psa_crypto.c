@@ -5679,6 +5679,64 @@ psa_status_t psa_aead_abort(psa_aead_operation_t *operation)
     return status;
 }
 
+#if defined(PSA_CRYPTO_DRIVER_VENDOR_KDF)
+/* NXP: vendor key-derivation extension (components/psa_crypto_driver/kdf_ext).
+ * kdf_ext provides the public psa_key_derivation_{setup, input_*, output_*,
+ * abort} functions, handles the vendor (driver-only) KDF algorithms itself
+ * and forwards every other algorithm to the implementations below, which this
+ * header renames to mbedtls_psa_core_key_derivation_*. Nothing else in the
+ * key-derivation code of this file is changed. */
+#define MCUX_PSA_KDF_EXT_CORE_TU
+#include "mcux_psa_kdf_ext_core_rename.h"
+#endif /* PSA_CRYPTO_DRIVER_VENDOR_KDF */
+
+#if defined(PSA_USE_MCUX_SPAKE2P_DRIVER) || defined(PSA_CRYPTO_DRIVER_VENDOR_KDF)
+/* NXP: non-static forwarders to this file's static key-slot helpers, shared
+ * by the NXP PSA extension layers pake_ext (SPAKE2+) and kdf_ext (vendor key
+ * derivation); defined exactly once, for whichever of the two is enabled. Key creation
+ * through a secure-element driver is not supported for derived keys, exactly
+ * as in psa_key_derivation_output_key_custom() below. */
+psa_status_t mcux_psa_core_get_and_lock_key_slot_with_policy(
+    mbedtls_svc_key_id_t key,
+    psa_key_slot_t **p_slot,
+    psa_key_usage_t usage,
+    psa_algorithm_t alg)
+{
+    return psa_get_and_lock_key_slot_with_policy(key, p_slot, usage, alg);
+}
+
+psa_status_t mcux_psa_core_start_key_creation(
+    const psa_key_attributes_t *attributes,
+    psa_key_slot_t **p_slot)
+{
+    psa_se_drv_table_entry_t *driver = NULL;
+    psa_status_t status = psa_start_key_creation(PSA_KEY_CREATION_DERIVE,
+                                                 attributes, p_slot, &driver);
+#if defined(MBEDTLS_PSA_CRYPTO_SE_C)
+    if ((status == PSA_SUCCESS) && (driver != NULL)) {
+        psa_fail_key_creation(*p_slot, driver);
+        *p_slot = NULL;
+        status = PSA_ERROR_NOT_SUPPORTED;
+    }
+#else
+    (void) driver;
+#endif /* MBEDTLS_PSA_CRYPTO_SE_C */
+    return status;
+}
+
+psa_status_t mcux_psa_core_finish_key_creation(
+    psa_key_slot_t *slot,
+    mbedtls_svc_key_id_t *key)
+{
+    return psa_finish_key_creation(slot, NULL, key);
+}
+
+void mcux_psa_core_fail_key_creation(psa_key_slot_t *slot)
+{
+    psa_fail_key_creation(slot, NULL);
+}
+#endif /* PSA_USE_MCUX_SPAKE2P_DRIVER || PSA_CRYPTO_DRIVER_VENDOR_KDF */
+
 /****************************************************************/
 /* Key derivation: output generation */
 /****************************************************************/

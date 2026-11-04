@@ -29,6 +29,13 @@
 /* Include the context structure definitions for those drivers that were
  * declared during the autogeneration process. */
 
+#if defined(PSA_CRYPTO_DRIVER_VENDOR_KDF)
+/* NXP: state of the vendor key-derivation extension (kdf_ext) and of the
+ * vendor KDF drivers it dispatches to. The include path is provided by the
+ * kdf_ext build block, together with the guard macro. */
+#include "mcux_psa_kdf_ext_ctx.h"
+#endif /* PSA_CRYPTO_DRIVER_VENDOR_KDF */
+
 typedef union {
     unsigned dummy; /* Make sure this union is always non-empty */
 #if defined(MBEDTLS_PSA_BUILTIN_ALG_HKDF) || \
@@ -45,6 +52,9 @@ typedef union {
 #endif
 #if defined(PSA_HAVE_SOFT_PBKDF2)
     psa_pbkdf2_key_derivation_t MBEDTLS_PRIVATE(pbkdf2);
+#endif
+#if defined(PSA_CRYPTO_DRIVER_VENDOR_KDF)
+    mcux_psa_kdf_ext_ctx_t MBEDTLS_PRIVATE(kdf_ext);
 #endif
 } psa_driver_key_derivation_context_t;
 

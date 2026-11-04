@@ -1711,6 +1711,8 @@ static inline psa_status_t psa_driver_wrapper_get_key_buffer_size_from_key_data(
 #endif /* PSA_CRYPTO_DRIVER_ELE_S2XX */
 #if defined(PSA_CRYPTO_DRIVER_SGI)
         case PSA_CRYPTO_SGI_LOCATION_DUK_BLOB_STORAGE:
+        case PSA_CRYPTO_SGI_LOCATION_NBU_ESK_BLOB_STORAGE:
+        case PSA_CRYPTO_SGI_LOCATION_NBU_EIRK_BLOB_STORAGE:
             *key_buffer_size = sgi_opaque_size_function( attributes,
                                                  data,
                                                  data_length);
@@ -1917,6 +1919,7 @@ static inline psa_status_t psa_driver_wrapper_generate_key(
 #endif /* PSA_CRYPTO_DRIVER_ELE_S2XX */
 #if defined(PSA_CRYPTO_DRIVER_SGI)
         case PSA_CRYPTO_SGI_LOCATION_DUK_BLOB_STORAGE:
+        case PSA_CRYPTO_SGI_LOCATION_NBU_EIRK_BLOB_STORAGE:
             status = sgi_opaque_generate_key(
                 attributes, key_buffer, key_buffer_size, key_buffer_length );
             break;
@@ -2170,6 +2173,8 @@ static inline psa_status_t psa_driver_wrapper_import_key(
 #endif  /* PSA_CRYPTO_DRIVER_ELE_S2XX */
 #if defined(PSA_CRYPTO_DRIVER_SGI)
         case PSA_CRYPTO_SGI_LOCATION_DUK_BLOB_STORAGE:
+        case PSA_CRYPTO_SGI_LOCATION_NBU_EIRK_BLOB_STORAGE:
+        case PSA_CRYPTO_SGI_LOCATION_NBU_ESK_BLOB_STORAGE:
             return( sgi_opaque_import_key(
                             attributes,
                             data,
@@ -2294,6 +2299,8 @@ static inline psa_status_t psa_driver_wrapper_export_key(
 #endif /* PSA_CRYPTO_DRIVER_ELE_S2XX */
 #if defined(PSA_CRYPTO_DRIVER_SGI)
         case PSA_CRYPTO_SGI_LOCATION_DUK_BLOB_STORAGE:
+        case PSA_CRYPTO_SGI_LOCATION_NBU_ESK_BLOB_STORAGE:
+        case PSA_CRYPTO_SGI_LOCATION_NBU_EIRK_BLOB_STORAGE:
             return( sgi_opaque_export_key(
                             attributes,
                             key_buffer,

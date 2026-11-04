@@ -261,6 +261,8 @@ psa_status_t psa_driver_wrapper_get_key_buffer_size(
 
 #if defined(PSA_CRYPTO_DRIVER_SGI)
         case PSA_CRYPTO_SGI_LOCATION_DUK_BLOB_STORAGE:
+        case PSA_CRYPTO_SGI_LOCATION_NBU_ESK_BLOB_STORAGE:
+        case PSA_CRYPTO_SGI_LOCATION_NBU_EIRK_BLOB_STORAGE:
             *key_buffer_size = sgi_opaque_get_key_buffer_size( attributes );
             return( ( *key_buffer_size != 0 ) ?
                     PSA_SUCCESS : PSA_ERROR_NOT_SUPPORTED );
@@ -571,6 +573,15 @@ psa_status_t psa_driver_wrapper_get_builtin_key(
                             key_buffer_length
         ));
 #endif /* PSA_CRYPTO_DRIVER_ELS_PKC */
+#if defined(PSA_CRYPTO_DRIVER_SGI)
+        case PSA_CRYPTO_SGI_LOCATION_DUK_BLOB_STORAGE:
+        case PSA_CRYPTO_SGI_LOCATION_NBU_ESK_BLOB_STORAGE:
+        case PSA_CRYPTO_SGI_LOCATION_NBU_EIRK_BLOB_STORAGE:
+            return( sgi_opaque_get_builtin_key(
+                        slot_number,
+                        attributes,
+                        key_buffer, key_buffer_size, key_buffer_length ) );
+#endif /* PSA_CRYPTO_DRIVER_SGI */
 #endif /* PSA_CRYPTO_ACCELERATOR_DRIVER_PRESENT */
         default:
             (void) slot_number;
