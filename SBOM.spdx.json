@@ -2,20 +2,20 @@
   "SPDXID": "SPDXRef-DOCUMENT",
   "spdxVersion": "SPDX-2.3",
   "creationInfo": {
-    "created": "2025-09-01T13:00:49Z",
+    "created": "2026-11-10T02:36:41Z",
     "creators": [
       "Organization: NXP"
     ],
-    "licenseListVersion": "3.20"
+    "licenseListVersion": "3.28"
   },
-  "name": "nxp_mbedtls-v25.09.00",
+  "name": "nxp_mbedtls-v26.12.00",
   "dataLicense": "CC0-1.0",
-  "documentNamespace": "https://nxp.com/spdx/19b86e4b-0ea0-4875-9e48-52ca3dc50814",
+  "documentNamespace": "https://nxp.com/spdx/21229939-dbe2-4c95-b58b-c8a9c1a8a21d",
   "packages": [
     {
-      "SPDXID": "SPDXRef-package-19b86e4b-0ea0-4875-9e48-52ca3dc50814",
+      "SPDXID": "SPDXRef-package-21229939-dbe2-4c95-b58b-c8a9c1a8a21d",
       "name": "nxp_mbedtls",
-      "versionInfo": "v25.09.00",
+      "versionInfo": "v26.12.00",
       "licenseConcluded": "(Apache-2.0)",
       "licenseDeclared": "(Apache-2.0)",
       "downloadLocation": "https://github.com/NXP/nxp_mbedtls",
@@ -25,29 +25,88 @@
       "filesAnalyzed": false
     },
     {
-      "SPDXID": "SPDXRef-package-fea2dbed-9f9b-4b25-92a4-808a7bec9a49",
+      "SPDXID": "SPDXRef-package-127e1332-3b55-418e-abe8-ea1eb33938ee",
       "name": "mbed TLS",
-      "versionInfo": "v3.6.4",
+      "versionInfo": "3.6.5",
       "licenseConcluded": "Apache-2.0",
       "licenseDeclared": "Apache-2.0",
       "homepage": "https://www.trustedfirmware.org/",
       "downloadLocation": "NOASSERTION",
-      "originator": "Organization: mbed TLS",
+      "originator": "Organization: opensuse",
+      "supplier": "NOASSERTION",
+      "externalRefs": [
+        {
+          "referenceCategory": "OTHER",
+          "referenceLocator": "a1314af9-742c-4c87-9e1a-3ffc88a7fc2e",
+          "referenceType": "BlackDuck-ComponentOrigin"
+        },
+        {
+          "referenceCategory": "SECURITY",
+          "referenceLocator": "cpe:2.3:a:arm:mbed_tls:3.6.5:*:*:*:*:*:*:*",
+          "referenceType": "cpe23Type"
+        },
+        {
+          "referenceCategory": "SECURITY",
+          "referenceLocator": "cpe:2.3:a:arm_ltd:mbedtls_formerly_polarssl:3.6.5:*:*:*:*:*:*:*",
+          "referenceType": "cpe23Type"
+        },
+        {
+          "referenceCategory": "SECURITY",
+          "referenceLocator": "cpe:2.3:a:mbed:mbedtls:3.6.5:*:*:*:*:*:*:*",
+          "referenceType": "cpe23Type"
+        },
+        {
+          "referenceCategory": "SECURITY",
+          "referenceLocator": "cpe:2.3:a:polarssl:polarssl:3.6.5:*:*:*:*:*:*:*",
+          "referenceType": "cpe23Type"
+        },
+        {
+          "referenceCategory": "SECURITY",
+          "referenceLocator": "cpe:2.3:a:trustedfirmware:mbed_tls:3.6.5:*:*:*:*:*:*:*",
+          "referenceType": "cpe23Type"
+        },
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceLocator": "pkg:rpm/opensuse/mbedtls@3.6.5-1.2?arch=x86_64",
+          "referenceType": "purl"
+        }
+      ],
+      "filesAnalyzed": false
+    },
+    {
+      "SPDXID": "SPDXRef-package-53f51b5d-5d07-4fb9-ba27-b9212a60a6f7",
+      "name": "mbed TLS",
+      "versionInfo": "3.6.7",
+      "licenseConcluded": "Apache-2.0",
+      "licenseDeclared": "(Apache-2.0 OR GPL-2.0-or-later)",
+      "homepage": "https://www.trustedfirmware.org/",
+      "downloadLocation": "NOASSERTION",
+      "originator": "Organization: unknown",
       "supplier": "NOASSERTION",
       "externalRefs": [
         {
           "referenceCategory": "SECURITY",
-          "referenceLocator": "cpe:2.3:a:arm:mbed_tls:3.6.4:*:*:*:*:*:*:*",
+          "referenceLocator": "cpe:2.3:a:arm:mbed_tls:3.6.7:*:*:*:*:*:*:*",
           "referenceType": "cpe23Type"
         },
         {
           "referenceCategory": "SECURITY",
-          "referenceLocator": "cpe:2.3:o:arm:mbed_tls:3.6.4:*:*:*:*:*:*:*",
+          "referenceLocator": "cpe:2.3:a:arm_ltd:mbedtls_formerly_polarssl:3.6.7:*:*:*:*:*:*:*",
           "referenceType": "cpe23Type"
         },
         {
           "referenceCategory": "SECURITY",
-          "referenceLocator": "cpe:2.3:a:mbed:mbedtls:3.6.4:*:*:*:*:*:*:*",
+          "referenceLocator": "cpe:2.3:a:mbed:mbedtls:3.6.7:*:*:*:*:*:*:*",
+          "referenceType": "cpe23Type"
+        },
+        {
+          "referenceCategory": "SECURITY",
+          "referenceLocator": "cpe:2.3:a:polarssl:polarssl:3.6.7:*:*:*:*:*:*:*",
+          "referenceType": "cpe23Type"
+        },
+        {
+          "referenceCategory": "SECURITY",
+          "referenceLocator": "cpe:2.3:a:trustedfirmware:mbed_tls:3.6.7:*:*:*:*:*:*:*",
           "referenceType": "cpe23Type"
         }
       ],
@@ -58,12 +117,17 @@
     {
       "spdxElementId": "SPDXRef-DOCUMENT",
       "relationshipType": "DESCRIBES",
-      "relatedSpdxElement": "SPDXRef-package-19b86e4b-0ea0-4875-9e48-52ca3dc50814"
+      "relatedSpdxElement": "SPDXRef-package-21229939-dbe2-4c95-b58b-c8a9c1a8a21d"
     },
     {
-      "spdxElementId": "SPDXRef-package-19b86e4b-0ea0-4875-9e48-52ca3dc50814",
+      "spdxElementId": "SPDXRef-package-21229939-dbe2-4c95-b58b-c8a9c1a8a21d",
       "relationshipType": "CONTAINS",
-      "relatedSpdxElement": "SPDXRef-package-fea2dbed-9f9b-4b25-92a4-808a7bec9a49"
+      "relatedSpdxElement": "SPDXRef-package-127e1332-3b55-418e-abe8-ea1eb33938ee"
+    },
+    {
+      "spdxElementId": "SPDXRef-package-21229939-dbe2-4c95-b58b-c8a9c1a8a21d",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-package-53f51b5d-5d07-4fb9-ba27-b9212a60a6f7"
     }
   ]
 }
